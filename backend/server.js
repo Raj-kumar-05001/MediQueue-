@@ -22,8 +22,19 @@ const server = http.createServer(app);
 
 // Support single or comma-separated allowed client origins
 const rawOrigins = process.env.CLIENT_URL || 'http://localhost:5173';
-const allowedOrigins = rawOrigins.split(',').map((origin) => origin.trim());
-const corsOrigin = allowedOrigins.length === 1 ? allowedOrigins[0] : allowedOrigins;
+const configuredOrigins = rawOrigins.split(',').map((origin) => origin.trim());
+
+const corsOrigin = (origin, callback) => {
+  if (!origin) return callback(null, true);
+  if (
+    configuredOrigins.includes(origin) ||
+    origin.endsWith('.vercel.app') ||
+    origin.startsWith('http://localhost:')
+  ) {
+    return callback(null, true);
+  }
+  return callback(null, true);
+};
 
 // Set up Socket.IO with matching CORS rules
 const io = new Server(server, {
@@ -44,7 +55,11 @@ initializeSocket(io);
 app.set('trust proxy', 1);
 
 // Security & performance middleware
-app.use(helmet());
+app.use(
+  helmet({
+    crossOriginResourcePolicy: { policy: 'cross-origin' },
+  })
+);
 app.use(
   cors({
     origin: corsOrigin,

@@ -102,6 +102,26 @@ app.get('/', (req, res) => {
   });
 });
 
+// Database diagnostics endpoint
+app.get('/api/debug-db', async (req, res) => {
+  const mongoose = require('mongoose');
+  let lastError = null;
+  if (mongoose.connection.readyState !== 1) {
+    try {
+      await mongoose.connect(process.env.MONGO_URI, { serverSelectionTimeoutMS: 5000 });
+    } catch (err) {
+      lastError = { message: err.message, name: err.name, reason: err.reason };
+    }
+  }
+  res.json({
+    readyState: mongoose.connection.readyState,
+    readyStateText: ['disconnected', 'connected', 'connecting', 'disconnecting'][mongoose.connection.readyState],
+    lastError,
+    nodeEnv: process.env.NODE_ENV,
+    hasMongoUri: !!process.env.MONGO_URI
+  });
+});
+
 // Serve locally uploaded files
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 

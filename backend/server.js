@@ -121,7 +121,7 @@ const PORT = process.env.PORT || 5000;
 async function startServer() {
   await connectDB();
 
-  server.listen(PORT, () => {
+  server.listen(PORT, '0.0.0.0', () => {
     console.log(
       `MediQueue server running in ${process.env.NODE_ENV || 'development'} mode on port ${PORT}`
     );

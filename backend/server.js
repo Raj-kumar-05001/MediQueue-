@@ -118,27 +118,13 @@ app.use(errorHandler);
 
 const PORT = process.env.PORT || 5000;
 
-async function startServer() {
-  await connectDB();
-
-  server.listen(PORT, '0.0.0.0', () => {
-    console.log(
-      `MediQueue server running in ${process.env.NODE_ENV || 'development'} mode on port ${PORT}`
-    );
+server.listen(PORT, '0.0.0.0', () => {
+  console.log(
+    `MediQueue server running in ${process.env.NODE_ENV || 'development'} mode on port ${PORT}`
+  );
+  connectDB().catch((err) => {
+    console.error('Failed to connect to MongoDB on startup:', err.message);
   });
-}
-
-// Handle unexpected promise rejections cleanly
-process.on('unhandledRejection', (err) => {
-  console.error(`Unhandled Rejection: ${err.message}`);
-  server.close(() => process.exit(1));
 });
-
-process.on('uncaughtException', (err) => {
-  console.error(`Uncaught Exception: ${err.message}`);
-  process.exit(1);
-});
-
-startServer();
 
 module.exports = { app, server, io };

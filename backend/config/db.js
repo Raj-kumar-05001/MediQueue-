@@ -49,13 +49,12 @@ const connectDB = async (maxRetries = 5, retryDelayMs = 5000) => {
   for (let attempt = 1; attempt <= maxRetries; attempt++) {
     try {
       const conn = await mongoose.connect(mongoUri, {
-        serverSelectionTimeoutMS: 10000,
+        serverSelectionTimeoutMS: 15000,
         socketTimeoutMS: 45000,
-        connectTimeoutMS: 10000,
+        connectTimeoutMS: 15000,
         maxPoolSize: 10,
         minPoolSize: 2,
         heartbeatFrequencyMS: 10000,
-        family: 4,
       });
 
       return conn;

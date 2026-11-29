@@ -1,0 +1,39 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  }
+}
+
+@layer utilities {
+  .bg-medical-grid {
+    background-image:
+      linear-gradient(to right, rgba(37, 99, 235, 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(37, 99, 235, 0.05) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+}
+
+@media print {
+  body.printing-token * {
+    visibility: hidden !important;
+  }
+  body.printing-token #printable-token-slip,
+  body.printing-token #printable-token-slip * {
+    visibility: visible !important;
+  }
+  body.printing-token #printable-token-slip {
+    position: fixed !important;
+    left: 50% !important;
+    top: 24px !important;
+    transform: translateX(-50%) !important;
+    width: 100% !important;
+    max-width: 380px !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+  }
+}

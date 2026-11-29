@@ -1,0 +1,11 @@
+export { default as api } from './api';
+export * as authService from './authService';
+export * as dashboardService from './dashboardService';
+export * as doctorService from './doctorService';
+export * as patientService from './patientService';
+export * as appointmentService from './appointmentService';
+export * as queueService from './queueService';
+export * as paymentService from './paymentService';
+export * as uploadService from './uploadService';
+export * as userService from './userService';
+export * as settingsService from './settingsService';

@@ -328,9 +328,6 @@ export default function PatientAppointments() {
           fetchAppointments();
         }}
       />
-          </div>
-        )}
-      </div>
 
       {/* Cancel Modal */}
       {cancelModalOpen && (
